@@ -1,0 +1,13 @@
+name: publish
+# Every push to main is copied to gh-pages, which is what GitHub Pages serves.
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: git push origin HEAD:refs/heads/gh-pages --force
