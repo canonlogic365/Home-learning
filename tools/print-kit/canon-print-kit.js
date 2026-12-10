@@ -186,6 +186,8 @@ const ADAPTERS={
       {h:'Picture it',p:[l.analogy]},
       {h:'Words to know',pairs:arr(l.vocab).map(v=>Array.isArray(v)?v:[v.term,v.meaning])},
       {h:'Example',p:[l.example]},
+      l.workedSteps&&{h:'Step by step',list:arr(l.workedSteps).map(x=>x&&typeof x==='object'?Object.values(x).filter(v=>typeof v==='string').join(' : '):x)},
+      l.recall&&{h:'Remember',work:[typeof l.recall==='object'?str(l.recall.prompt||l.recall.q||Object.values(l.recall)[0]):l.recall],lines:2},
       l.pred&&{h:'Predict first',work:[l.pred]},
       l.teach&&{h:'Teach it back',work:[l.teach],lines:4},
       l.enrich&&{h:'Go further',work:[l.enrich],lines:3},
